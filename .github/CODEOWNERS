@@ -1,0 +1,22 @@
+# Code Owners
+
+# Global owners
+* @maintainer
+
+# Documentation
+docs/ @docs-maintainer
+
+# Frontend
+app/ @frontend-maintainer
+
+# Backend
+lib/ @backend-maintainer
+models/ @backend-maintainer
+utils/ @backend-maintainer
+
+# Configuration
+.github/ @devops-maintainer
+config/ @devops-maintainer
+
+# Tests
+__tests__/ @qa-maintainer

@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevFest Treasure Hunt
+
+An exciting treasure hunt application built with Next.js, NextAuth, and MongoDB.
+
+## Features
+
+- QR code scanning with geolocation verification
+- Role-based access control (students, event admins, super admins)
+- Submission system with selfie validation
+- Leaderboard and analytics
+- Admin dashboard for managing QR codes and colleges
+- PDF generation for printable QR codes
+
+## Tech Stack
+
+- **Frontend**: Next.js 16 (App Router), React, Tailwind CSS
+- **Authentication**: NextAuth.js with Google OAuth and credentials provider
+- **Backend**: Next.js API routes
+- **Database**: MongoDB with Mongoose ODM
+- **Storage**: (To be implemented) Cloud storage for selfies and PDFs
+- **QR Generation**: qrcode library
+- **PDF Generation**: pdfkit library
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Set up environment variables (copy `.env.example` to `.env.local` and fill in values)
+4. Run the development server: `npm run dev`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Project Structure
+
+```
+├── app/                 # Next.js app directory
+│   ├── api/             # API routes
+│   ├── auth/            # Authentication pages
+│   ├── qr/              # QR code pages
+│   ├── admin/           # Admin dashboard
+│   ├── layout.tsx       # Root layout
+│   └── page.tsx         # Home page
+├── models/              # MongoDB models
+├── lib/                 # Utility libraries
+├── utils/               # Helper functions
+├── typings/             # TypeScript declarations
+└── public/              # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database Models
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **User**: Stores user information and roles
+- **College**: College information with timezone settings
+- **QRCode**: QR code data with location and time constraints
+- **Question**: Challenge questions with answer validation
+- **Submission**: User submissions with selfies and answers
+- **AdminLog**: Admin action logging
+- **AuditEvent**: Security and suspicious activity logging
+- **SubmissionSession**: Temporary session tokens for submissions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API Endpoints
 
-## Learn More
+### Public Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+- `GET /api/qr/:qrToken` - Get QR code metadata
+- `POST /api/qr/:qrToken/verify` - Verify location and create submission session
+- `POST /api/submissions` - Submit answer and selfie
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Admin Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `POST /api/admin/colleges` - Create college
+- `PUT /api/admin/colleges/:id` - Update college
+- `POST /api/admin/qrcodes` - Create QR code
+- `PUT /api/admin/qrcodes/:id` - Update QR code
+- `GET /api/admin/qrcodes` - List QR codes
+- `GET /api/admin/scanResponses` - Get submissions
+- `GET /api/admin/logs` - Get admin logs
+- `POST /api/admin/generatePdf/:qrId` - Generate PDF for QR code
 
-## Deploy on Vercel
+## Development
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project uses:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- TypeScript for type safety
+- ESLint for code quality
+- Tailwind CSS for styling
+- MongoDB for data storage
+
+## Deployment
+
+The application can be deployed to Vercel, which provides seamless integration with Next.js.
+
+## License
+
+MIT
