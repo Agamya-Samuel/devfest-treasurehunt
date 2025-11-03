@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
-    "verify": "tsx scripts/verify-implementation.ts"
+    "verify": "tsx scripts/verify-implementation.ts",
+    "test:env": "tsx scripts/test-env.ts"
   },
   "dependencies": {
     "mongodb": "^6.20.0",
